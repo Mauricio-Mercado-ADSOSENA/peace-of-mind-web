@@ -20,142 +20,156 @@ import javax.servlet.http.HttpServletResponse;
  */
 public class UsuarioServlet extends HttpServlet {
 
-    UsuarioDAO usuarioDAO = new UsuarioDAO();
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    @Override
-/**
- * Metodo POST encargado de:
- * - registrar usuarios
- * - actualizar usuarios
- */
-    protected void doPost(
+        @Override
+        /**
+         * Metodo POST encargado de:
+         * - registrar usuarios
+         * - actualizar usuarios
+         */
+        protected void doPost(
 
-            HttpServletRequest request,
+                        HttpServletRequest request,
 
-            HttpServletResponse response
+                        HttpServletResponse response
 
-    )
+        )
 
-            throws ServletException, IOException {
+                        throws ServletException, IOException {
 
-        String accion = request.getParameter("accion");
+                String accion = request.getParameter("accion");
 
-        if (accion != null &&
-                accion.equals("actualizar")) {
+                if (accion != null &&
+                                accion.equals("actualizar")) {
 
-            int id = Integer.parseInt(
-                    request.getParameter("id"));
+                        int id = Integer.parseInt(
+                                        request.getParameter("id"));
 
-            String nombre = request.getParameter("nombre");
+                        String nombre = request.getParameter("nombre");
+                        if (nombre == null
+                                        || nombre.trim().isEmpty()) {
 
-            String correo = request.getParameter("correo");
+                                response.getWriter().println(
+                                                "El nombre es obligatorio");
 
-            String telefono = request.getParameter("telefono");
+                                return;
+                        }
 
-            String direccion = request.getParameter("direccion");
+                        String correo = request.getParameter("correo");
+                        if (usuarioDAO.correoExiste(correo)) {
 
-            Usuario usuario = new Usuario();
+                                response.getWriter().println(
+                                                "El correo ya existe");
 
-            usuario.setId(id);
+                                return;
+                        }
+                        String telefono = request.getParameter("telefono");
 
-            usuario.setNombre(nombre);
+                        String direccion = request.getParameter("direccion");
 
-            usuario.setCorreo(correo);
+                        Usuario usuario = new Usuario();
 
-            usuario.setTelefono(telefono);
+                        usuario.setId(id);
 
-            usuario.setDireccion(direccion);
+                        usuario.setNombre(nombre);
 
-            usuarioDAO.actualizarUsuario(usuario);
+                        usuario.setCorreo(correo);
 
-            response.sendRedirect(
-                    "UsuarioServlet");
+                        usuario.setTelefono(telefono);
 
-        } else {
+                        usuario.setDireccion(direccion);
 
-            String nombre = request.getParameter("nombre");
+                        usuarioDAO.actualizarUsuario(usuario);
 
-            String correo = request.getParameter("correo");
+                        response.sendRedirect(
+                                        "UsuarioServlet");
 
-            String telefono = request.getParameter("telefono");
+                } else {
 
-            String direccion = request.getParameter("direccion");
+                        String nombre = request.getParameter("nombre");
 
-            Usuario usuario = new Usuario();
+                        String correo = request.getParameter("correo");
 
-            usuario.setNombre(nombre);
+                        String telefono = request.getParameter("telefono");
 
-            usuario.setCorreo(correo);
+                        String direccion = request.getParameter("direccion");
 
-            usuario.setTelefono(telefono);
+                        Usuario usuario = new Usuario();
 
-            usuario.setDireccion(direccion);
+                        usuario.setNombre(nombre);
 
-            usuarioDAO.insertarUsuario(usuario);
+                        usuario.setCorreo(correo);
 
-            response.sendRedirect(
-                    "UsuarioServlet");
-        }
-    }
+                        usuario.setTelefono(telefono);
 
-    @Override
-/**
- * Metodo GET encargado de:
- * - listar usuarios
- * - eliminar usuarios
- * - buscar usuarios para editar
- */
-    protected void doGet(
+                        usuario.setDireccion(direccion);
 
-            HttpServletRequest request,
+                        usuarioDAO.insertarUsuario(usuario);
 
-            HttpServletResponse response
-
-    )
-
-            throws ServletException, IOException {
-
-        String accion = request.getParameter("accion");
-
-        if (accion != null &&
-                accion.equals("eliminar")) {
-
-            int id = Integer.parseInt(
-                    request.getParameter("id"));
-
-            usuarioDAO.eliminarUsuario(id);
-
-            response.sendRedirect(
-                    "UsuarioServlet");
-
+                        response.sendRedirect(
+                                        "UsuarioServlet");
+                }
         }
 
-        else if (accion != null &&
-                accion.equals("editar")) {
+        @Override
+        /**
+         * Metodo GET encargado de:
+         * - listar usuarios
+         * - eliminar usuarios
+         * - buscar usuarios para editar
+         */
+        protected void doGet(
 
-            int id = Integer.parseInt(
-                    request.getParameter("id"));
+                        HttpServletRequest request,
 
-            Usuario usuario = usuarioDAO.buscarUsuarioPorId(id);
+                        HttpServletResponse response
 
-            request.setAttribute(
-                    "usuario",
-                    usuario);
+        )
 
-            request.getRequestDispatcher(
-                    "/editarUsuario.jsp").forward(request, response);
+                        throws ServletException, IOException {
+
+                String accion = request.getParameter("accion");
+
+                if (accion != null &&
+                                accion.equals("eliminar")) {
+
+                        int id = Integer.parseInt(
+                                        request.getParameter("id"));
+
+                        usuarioDAO.eliminarUsuario(id);
+
+                        response.sendRedirect(
+                                        "UsuarioServlet");
+
+                }
+
+                else if (accion != null &&
+                                accion.equals("editar")) {
+
+                        int id = Integer.parseInt(
+                                        request.getParameter("id"));
+
+                        Usuario usuario = usuarioDAO.buscarUsuarioPorId(id);
+
+                        request.setAttribute(
+                                        "usuario",
+                                        usuario);
+
+                        request.getRequestDispatcher(
+                                        "/editarUsuario.jsp").forward(request, response);
+                }
+
+                else {
+
+                        List<Usuario> listaUsuarios = usuarioDAO.listarUsuarios();
+
+                        request.setAttribute(
+                                        "listaUsuarios",
+                                        listaUsuarios);
+
+                        request.getRequestDispatcher(
+                                        "/listarUsuarios.jsp").forward(request, response);
+                }
         }
-
-        else {
-
-            List<Usuario> listaUsuarios = usuarioDAO.listarUsuarios();
-
-            request.setAttribute(
-                    "listaUsuarios",
-                    listaUsuarios);
-
-            request.getRequestDispatcher(
-                    "/listarUsuarios.jsp").forward(request, response);
-        }
-    }
 }

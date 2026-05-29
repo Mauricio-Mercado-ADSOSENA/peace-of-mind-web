@@ -57,6 +57,7 @@
                                 type="text"
                                 name="nombre"
                                 class="form-control"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]+"
                                 required
                             >
 
@@ -84,10 +85,12 @@
                             </label>
 
                             <input
-                                type="text"
-                                name="telefono"
-                                class="form-control"
-                            >
+                              type="text"
+                              name="telefono"
+                              class="form-control"
+                              pattern="[0-9]+"
+                               required
+                             >
 
                         </div>
 
@@ -101,6 +104,7 @@
                                 type="text"
                                 name="direccion"
                                 class="form-control"
+                                required
                             >
 
                         </div>

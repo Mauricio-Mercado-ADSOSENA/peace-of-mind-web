@@ -5,207 +5,245 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  * Clase encargada de realizar
  * las operaciones CRUD de usuarios.
  */
 public class UsuarioDAO {
 
-    Connection conexion;
+        Connection conexion;
 
-    public UsuarioDAO() {
+        public UsuarioDAO() {
 
-        conexion = Conexion.conectar();
-    }
-/**
- * Metodo encargado de insertar
- * usuarios en la base de datos.
- */
-    public boolean insertarUsuario(
-            Usuario usuario) {
-// Consulta SQL de insercion
-        String sql = "INSERT INTO usuarios(nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?)";
-
-        try {
-// Preparar consulta SQL
-            PreparedStatement ps = conexion.prepareStatement(sql);
-
-            ps.setString(
-                    1,
-                    usuario.getNombre());
-
-            ps.setString(
-                    2,
-                    usuario.getCorreo());
-
-            ps.setString(
-                    3,
-                    usuario.getTelefono());
-
-            ps.setString(
-                    4,
-                    usuario.getDireccion());
-
-            ps.executeUpdate();
-
-            return true;
-
-        } catch (Exception e) {
-
-            System.out.println(e);
-
-            return false;
+                conexion = Conexion.conectar();
         }
-    }
 
-    public List<Usuario> listarUsuarios() {
+        /**
+         * Metodo encargado de validar
+         * si un correo ya existe.
+         */
+        public boolean correoExiste(
+                        String correo) {
 
-        List<Usuario> listaUsuarios = new ArrayList<>();
+                boolean existe = false;
 
-        String sql = "SELECT * FROM usuarios";
+                try {
 
-        try {
+                        String sql = "SELECT * FROM usuarios WHERE correo = ?";
 
-            PreparedStatement ps = conexion.prepareStatement(sql);
+                        PreparedStatement ps = conexion.prepareStatement(sql);
 
-            ResultSet rs = ps.executeQuery();
+                        ps.setString(1, correo);
 
-            while (rs.next()) {
+                        ResultSet rs = ps.executeQuery();
+
+                        if (rs.next()) {
+
+                                existe = true;
+
+                        }
+
+                } catch (Exception e) {
+
+                        e.printStackTrace();
+
+                }
+
+                return existe;
+        }
+
+        /**
+         * Metodo encargado de insertar
+         * usuarios en la base de datos.
+         */
+        public boolean insertarUsuario(
+                        Usuario usuario) {
+                // Consulta SQL de insercion
+                String sql = "INSERT INTO usuarios(nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?)";
+
+                try {
+                        // Preparar consulta SQL
+                        PreparedStatement ps = conexion.prepareStatement(sql);
+
+                        ps.setString(
+                                        1,
+                                        usuario.getNombre());
+
+                        ps.setString(
+                                        2,
+                                        usuario.getCorreo());
+
+                        ps.setString(
+                                        3,
+                                        usuario.getTelefono());
+
+                        ps.setString(
+                                        4,
+                                        usuario.getDireccion());
+
+                        ps.executeUpdate();
+
+                        return true;
+
+                } catch (Exception e) {
+
+                        System.out.println(e);
+
+                        return false;
+                }
+        }
+
+        public List<Usuario> listarUsuarios() {
+
+                List<Usuario> listaUsuarios = new ArrayList<>();
+
+                String sql = "SELECT * FROM usuarios";
+
+                try {
+
+                        PreparedStatement ps = conexion.prepareStatement(sql);
+
+                        ResultSet rs = ps.executeQuery();
+
+                        while (rs.next()) {
+
+                                Usuario usuario = new Usuario();
+
+                                usuario.setId(
+                                                rs.getInt("id"));
+
+                                usuario.setNombre(
+                                                rs.getString("nombre"));
+
+                                usuario.setCorreo(
+                                                rs.getString("correo"));
+
+                                usuario.setTelefono(
+                                                rs.getString("telefono"));
+
+                                usuario.setDireccion(
+                                                rs.getString("direccion"));
+
+                                listaUsuarios.add(usuario);
+                        }
+
+                } catch (Exception e) {
+
+                        System.out.println(e);
+                }
+
+                return listaUsuarios;
+        }
+
+        /**
+         * Metodo encargado de eliminar
+         * usuarios de la base de datos.
+         */
+        public boolean eliminarUsuario(int id) {
+
+                String sql = "DELETE FROM usuarios WHERE id = ?";
+
+                try {
+
+                        PreparedStatement ps = conexion.prepareStatement(sql);
+
+                        ps.setInt(1, id);
+
+                        ps.executeUpdate();
+
+                        return true;
+
+                } catch (Exception e) {
+
+                        System.out.println(e);
+
+                        return false;
+                }
+        }
+
+        public Usuario buscarUsuarioPorId(int id) {
 
                 Usuario usuario = new Usuario();
 
-                usuario.setId(
-                        rs.getInt("id"));
+                String sql = "SELECT * FROM usuarios WHERE id = ?";
 
-                usuario.setNombre(
-                        rs.getString("nombre"));
+                try {
 
-                usuario.setCorreo(
-                        rs.getString("correo"));
+                        PreparedStatement ps = conexion.prepareStatement(sql);
 
-                usuario.setTelefono(
-                        rs.getString("telefono"));
+                        ps.setInt(1, id);
 
-                usuario.setDireccion(
-                        rs.getString("direccion"));
+                        ResultSet rs = ps.executeQuery();
 
-                listaUsuarios.add(usuario);
-            }
+                        if (rs.next()) {
 
-        } catch (Exception e) {
+                                usuario.setId(
+                                                rs.getInt("id"));
 
-            System.out.println(e);
+                                usuario.setNombre(
+                                                rs.getString("nombre"));
+
+                                usuario.setCorreo(
+                                                rs.getString("correo"));
+
+                                usuario.setTelefono(
+                                                rs.getString("telefono"));
+
+                                usuario.setDireccion(
+                                                rs.getString("direccion"));
+                        }
+
+                } catch (Exception e) {
+
+                        System.out.println(e);
+                }
+
+                return usuario;
         }
 
-        return listaUsuarios;
-    }
-/**
- * Metodo encargado de eliminar
- * usuarios de la base de datos.
- */
-    public boolean eliminarUsuario(int id) {
+        /**
+         * Metodo encargado de actualizar
+         * la informacion de un usuario.
+         */
+        public boolean actualizarUsuario(
+                        Usuario usuario) {
 
-        String sql = "DELETE FROM usuarios WHERE id = ?";
+                String sql = "UPDATE usuarios SET nombre=?, correo=?, telefono=?, direccion=? WHERE id=?";
 
-        try {
+                try {
 
-            PreparedStatement ps = conexion.prepareStatement(sql);
+                        PreparedStatement ps = conexion.prepareStatement(sql);
 
-            ps.setInt(1, id);
+                        ps.setString(
+                                        1,
+                                        usuario.getNombre());
 
-            ps.executeUpdate();
+                        ps.setString(
+                                        2,
+                                        usuario.getCorreo());
 
-            return true;
+                        ps.setString(
+                                        3,
+                                        usuario.getTelefono());
 
-        } catch (Exception e) {
+                        ps.setString(
+                                        4,
+                                        usuario.getDireccion());
 
-            System.out.println(e);
+                        ps.setInt(
+                                        5,
+                                        usuario.getId());
 
-            return false;
+                        ps.executeUpdate();
+
+                        return true;
+
+                } catch (Exception e) {
+
+                        System.out.println(e);
+
+                        return false;
+                }
         }
-    }
-
-    public Usuario buscarUsuarioPorId(int id) {
-
-        Usuario usuario = new Usuario();
-
-        String sql = "SELECT * FROM usuarios WHERE id = ?";
-
-        try {
-
-            PreparedStatement ps = conexion.prepareStatement(sql);
-
-            ps.setInt(1, id);
-
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-
-                usuario.setId(
-                        rs.getInt("id"));
-
-                usuario.setNombre(
-                        rs.getString("nombre"));
-
-                usuario.setCorreo(
-                        rs.getString("correo"));
-
-                usuario.setTelefono(
-                        rs.getString("telefono"));
-
-                usuario.setDireccion(
-                        rs.getString("direccion"));
-            }
-
-        } catch (Exception e) {
-
-            System.out.println(e);
-        }
-
-        return usuario;
-    }
-/**
- * Metodo encargado de actualizar
- * la informacion de un usuario.
- */
-    public boolean actualizarUsuario(
-            Usuario usuario) {
-
-        String sql = "UPDATE usuarios SET nombre=?, correo=?, telefono=?, direccion=? WHERE id=?";
-
-        try {
-
-            PreparedStatement ps = conexion.prepareStatement(sql);
-
-            ps.setString(
-                    1,
-                    usuario.getNombre());
-
-            ps.setString(
-                    2,
-                    usuario.getCorreo());
-
-            ps.setString(
-                    3,
-                    usuario.getTelefono());
-
-            ps.setString(
-                    4,
-                    usuario.getDireccion());
-
-            ps.setInt(
-                    5,
-                    usuario.getId());
-
-            ps.executeUpdate();
-
-            return true;
-
-        } catch (Exception e) {
-
-            System.out.println(e);
-
-            return false;
-        }
-    }
 }
