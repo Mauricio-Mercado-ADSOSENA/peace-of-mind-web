@@ -5,7 +5,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Clase encargada de realizar
+ * las operaciones CRUD de usuarios.
+ */
 public class UsuarioDAO {
 
     Connection conexion;
@@ -14,14 +17,17 @@ public class UsuarioDAO {
 
         conexion = Conexion.conectar();
     }
-
+/**
+ * Metodo encargado de insertar
+ * usuarios en la base de datos.
+ */
     public boolean insertarUsuario(
             Usuario usuario) {
-
+// Consulta SQL de insercion
         String sql = "INSERT INTO usuarios(nombre, correo, telefono, direccion) VALUES (?, ?, ?, ?)";
 
         try {
-
+// Preparar consulta SQL
             PreparedStatement ps = conexion.prepareStatement(sql);
 
             ps.setString(
@@ -93,7 +99,10 @@ public class UsuarioDAO {
 
         return listaUsuarios;
     }
-
+/**
+ * Metodo encargado de eliminar
+ * usuarios de la base de datos.
+ */
     public boolean eliminarUsuario(int id) {
 
         String sql = "DELETE FROM usuarios WHERE id = ?";
@@ -155,7 +164,10 @@ public class UsuarioDAO {
 
         return usuario;
     }
-
+/**
+ * Metodo encargado de actualizar
+ * la informacion de un usuario.
+ */
     public boolean actualizarUsuario(
             Usuario usuario) {
 

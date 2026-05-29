@@ -1,23 +1,82 @@
+```jsp
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
-    <title>Peace of Mind</title>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Peace Of Mind</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
 </head>
-<body>
 
-<h1>Peace of Mind funcionando con Tomcat</h1>
+<body class="bg-light">
 
-<h2>Sistema CRUD de usuarios</h2>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
 
-<a href="registrarUsuario.jsp">
-    Registrar Usuario
-</a>
+        <div class="container">
 
-<br><br>
+            <a class="navbar-brand" href="#">
+                Peace Of Mind
+            </a>
 
-<a href="listarUsuarios.jsp">
-    Listar Usuarios
-</a>
+        </div>
+
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-5">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h1 class="mb-4">
+                    Sistema de Gestión de Usuarios
+                </h1>
+
+                <p class="lead">
+                    Aplicación web desarrollada con JSP,
+                    Servlets, MySQL y Bootstrap.
+                </p>
+
+                <a
+                    href="registrarUsuario.jsp"
+                    class="btn btn-success"
+                >
+                    Registrar Usuario
+                </a>
+
+                <a
+                    href="UsuarioServlet"
+                    class="btn btn-primary"
+                >
+                    Ver Usuarios
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 </body>
 </html>
+```

@@ -14,13 +14,20 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 @WebServlet("/UsuarioServlet")
-
+/**
+ * Servlet encargado de gestionar
+ * las solicitudes HTTP del modulo usuarios.
+ */
 public class UsuarioServlet extends HttpServlet {
 
     UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
-
+/**
+ * Metodo POST encargado de:
+ * - registrar usuarios
+ * - actualizar usuarios
+ */
     protected void doPost(
 
             HttpServletRequest request,
@@ -92,7 +99,12 @@ public class UsuarioServlet extends HttpServlet {
     }
 
     @Override
-
+/**
+ * Metodo GET encargado de:
+ * - listar usuarios
+ * - eliminar usuarios
+ * - buscar usuarios para editar
+ */
     protected void doGet(
 
             HttpServletRequest request,

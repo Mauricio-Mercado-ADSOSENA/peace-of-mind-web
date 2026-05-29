@@ -2,7 +2,10 @@ package modelo;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-
+/**
+ * Clase encargada de gestionar
+ * la conexion con la base de datos MySQL.
+ */
 public class Conexion {
 
     private static final String URL =
@@ -13,7 +16,10 @@ public class Conexion {
 
     private static final String PASSWORD =
         "";
-
+    /**
+ * Metodo encargado de conectar
+ * la aplicacion con MySQL.
+ */
     public static Connection conectar() {
 
         Connection conexion = null;

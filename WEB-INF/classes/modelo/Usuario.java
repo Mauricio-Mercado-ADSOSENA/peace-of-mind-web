@@ -1,7 +1,10 @@
 package modelo;
-
+/**
+ * Clase modelo que representa
+ * la entidad Usuario del sistema.
+ */
 public class Usuario {
-
+// Identificador unico del usuario
     private int id;
     private String nombre;
     private String correo;
